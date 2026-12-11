@@ -1,0 +1,21 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+logs/
+*.index
+*.pkl
+dist/
+*.tsbuildinfo
+venv/
+*.log
+**/firebase-service-account.json
+.DS_Store
+
+# Local codebase export artifacts
+compile_codebase.py
+ALL_CODE.txt
+FULL_PROJECT_CODEBASE.*
+
