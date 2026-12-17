@@ -12,6 +12,7 @@ from app.config import get_settings
 from app.firebase_admin_init import get_firebase_available
 from app.models import HealthResponse
 from app.services.embedding_service import is_embedding_model_loaded
+from app.services.rag_service import is_rag_configured
 from app.services.search_service import is_index_loaded
 from app.services.summary_service import is_summarization_model_loaded
 
@@ -46,5 +47,6 @@ async def health_check() -> HealthResponse:
         embedding_model_loaded=embed_ok,
         summarization_model_loaded=summary_ok,
         firebase_connected=firebase_ok,
+        rag_configured=is_rag_configured(),
         uptime_seconds=round(uptime, 2),
     )

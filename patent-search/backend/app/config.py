@@ -33,6 +33,9 @@ class Settings(BaseSettings):
     # ── AI Models ─────────────────────────────────────────────────────────────
     EMBEDDING_MODEL: str = "sentence-transformers/all-MiniLM-L6-v2"
     SUMMARIZATION_MODEL: str = "facebook/bart-large-cnn"
+    RAG_MODEL: str = "gemini-4-hydrogen"
+    GEMINI_API_KEY: str = ""
+    RAG_TOP_K: int = 5
     TOP_K_RESULTS: int = 10
     MAX_SUMMARY_INPUT_TOKENS: int = 1024
     MAX_SUMMARY_LENGTH: int = 512

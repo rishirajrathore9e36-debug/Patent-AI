@@ -61,6 +61,47 @@ class SummaryResponse(BaseModel):
     processing_time_ms: float
 
 
+# ── RAG (Retrieval-Augmented Generation) ─────────────────────────────────────
+
+
+class RagRequest(BaseModel):
+    question: str = Field(..., min_length=5, max_length=5_000, description="Question for prior-art RAG analysis")
+    context_text: Optional[str] = Field(
+        default=None,
+        max_length=20_000,
+        description="Optional invention abstract or claims to compare against retrieved prior art",
+    )
+    top_k: int = Field(default=5, ge=1, le=20, description="Number of prior-art patents to retrieve")
+
+    @field_validator("question")
+    @classmethod
+    def clean_question(cls, v: str) -> str:
+        return v.strip()
+
+    @field_validator("context_text")
+    @classmethod
+    def clean_context_text(cls, v: Optional[str]) -> Optional[str]:
+        return v.strip() if v is not None else None
+
+
+class RagCitation(BaseModel):
+    patent_id: str
+    title: str
+    similarity_score: float = Field(..., ge=0.0, le=1.0)
+    snippet: str = ""
+    assignee: str = ""
+    publication_date: str = ""
+
+
+class RagResponse(BaseModel):
+    answer: str
+    citations: list[RagCitation]
+    model_used: str
+    retrieved_count: int
+    processing_time_ms: float
+    used_fallback: bool = False
+
+
 # ── Search History ────────────────────────────────────────────────────────────
 
 
@@ -108,4 +149,5 @@ class HealthResponse(BaseModel):
     embedding_model_loaded: bool
     summarization_model_loaded: bool
     firebase_connected: bool
+    rag_configured: bool = False
     uptime_seconds: float

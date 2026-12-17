@@ -49,5 +49,24 @@ export interface HealthStatus {
   embedding_model_loaded: boolean;
   summarization_model_loaded: boolean;
   firebase_connected: boolean;
+  rag_configured?: boolean;
   uptime_seconds: number;
+}
+
+export interface RagCitation {
+  patent_id: string;
+  title: string;
+  similarity_score: number;
+  snippet: string;
+  assignee: string;
+  publication_date: string;
+}
+
+export interface RagResponse {
+  answer: string;
+  citations: RagCitation[];
+  model_used: string;
+  retrieved_count: number;
+  processing_time_ms: number;
+  used_fallback: boolean;
 }

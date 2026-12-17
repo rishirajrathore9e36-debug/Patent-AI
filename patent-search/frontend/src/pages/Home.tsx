@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SearchForm } from '../components/SearchForm';
 import { ResultList } from '../components/ResultList';
 import { SummaryCard } from '../components/SummaryCard';
+import { RagPanel } from '../components/RagPanel';
 import { AiLoadingScreen } from '../components/Loading';
 import { useSearchText, useSearchPdf } from '../hooks/useSearch';
 import { useSummarizeText, useSummarizePdf } from '../hooks/useSummary';
@@ -202,6 +203,7 @@ export const Home: React.FC = () => {
             <span className="flex items-center gap-1.5"><Zap size={15} className="text-blue-400" /> Sub-10ms Cosine Search</span>
             <span className="flex items-center gap-1.5"><Cpu size={15} className="text-blue-400" /> PDF Text Extraction</span>
             <span className="flex items-center gap-1.5"><Shield size={15} className="text-blue-400" /> BART Executive Summaries</span>
+            <span className="flex items-center gap-1.5"><Sparkles size={15} className="text-indigo-400" /> Gemini Prior-Art RAG</span>
           </div>
         </div>
       </section>
@@ -268,6 +270,9 @@ export const Home: React.FC = () => {
 
         {/* Summary Output */}
         {!isLoadingSummary && summaryData && <SummaryCard summaryData={summaryData} />}
+
+        {/* Prior-Art RAG Q&A */}
+        <RagPanel />
       </section>
     </div>
   );

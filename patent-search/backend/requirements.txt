@@ -15,6 +15,7 @@ sentence-transformers==3.3.1
 transformers==4.47.1
 torch==2.5.1
 faiss-cpu==1.9.0
+google-genai>=3.8.0
 
 # ── Data Processing ───────────────────────────────────────────────────────────
 pandas==2.2.3
